@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TTP — PLC Engineer Screening Form</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1F5BB4;
+    --navy: #0D1B3E;
+    --grey: #6B7A99;
+    --light: #F0F4FB;
+    --rule: #D0D9EE;
+    --white: #ffffff;
+    --green: #1a7f5a;
+    --green-bg: #edfaf4;
+    --amber: #b86400;
+    --amber-bg: #fff8ec;
+    --red: #c0392b;
+    --red-bg: #fdf0ef;
+    --text: #1a2035;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #eef2f9;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 16px 64px;
+  }
+
+  .wrapper { max-width: 740px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .form-header {
+    background: var(--navy);
+    border-radius: 12px 12px 0 0;
+    padding: 28px 32px 22px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .form-header-left h1 {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 6px;
+  }
+  .form-header-left h2 { font-size: 21px; font-weight: 600; color: #fff; line-height: 1.2; }
+  .form-header-left p  { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 5px; line-height: 1.5; }
+  .ttp-badge {
+    background: var(--blue); color: #fff;
+    font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500;
+    padding: 5px 13px; border-radius: 6px; white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* ── Progress ── */
+  .progress-wrap {
+    background: var(--navy);
+    padding: 0 32px 18px;
+  }
+  .progress-track { height: 4px; background: rgba(255,255,255,0.10); border-radius: 2px; overflow: hidden; }
+  .progress-fill  { height: 100%; background: var(--blue); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
+  .progress-label { font-size: 10.5px; color: rgba(255,255,255,0.35); margin-top: 5px; text-align: right; font-family: 'DM Mono', monospace; }
+
+  /* ── Body ── */
+  .form-body {
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+    padding: 0 32px 32px;
+    box-shadow: 0 8px 32px rgba(13,27,62,0.10);
+  }
+
+  /* ── Section divider ── */
+  .sec-div {
+    display: flex; align-items: center; gap: 12px;
+    padding: 26px 0 2px;
+  }
+  .sec-div-label {
+    font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--blue); white-space: nowrap; flex-shrink: 0;
+  }
+  .sec-div-line { flex: 1; height: 1px; background: var(--rule); }
+
+  /* ── Question block ── */
+  .q-block { padding: 18px 0 6px; border-bottom: 1px solid var(--rule); }
+  .q-block:last-of-type { border-bottom: none; }
+
+  .q-label {
+    font-size: 13px; font-weight: 500; color: var(--navy);
+    line-height: 1.5; margin-bottom: 10px;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .q-num {
+    font-family: 'DM Mono', monospace; font-size: 10.5px; font-weight: 500;
+    color: var(--blue); background: var(--light);
+    border-radius: 4px; padding: 2px 7px; flex-shrink: 0; margin-top: 1px;
+  }
+  .q-hint {
+    font-size: 11px; color: var(--grey); margin-bottom: 8px;
+    margin-left: 30px; line-height: 1.5;
+  }
+
+  /* ── Inputs ── */
+  .text-input, .select-input, textarea.text-input {
+    width: 100%;
+    border: 1.5px solid var(--rule); border-radius: 8px;
+    padding: 9px 13px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text);
+    background: #fff; outline: none; transition: border-color 0.2s;
+  }
+  .text-input:focus, .select-input:focus { border-color: var(--blue); }
+  .text-input::placeholder { color: #b5c3d8; }
+  textarea.text-input { resize: vertical; min-height: 78px; }
+
+  .select-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7A99' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 13px center; cursor: pointer;
+  }
+
+  .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .input-group label {
+    display: block; font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); margin-bottom: 5px;
+  }
+
+  /* ── Pill options ── */
+  .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-left: 30px; }
+
+  input.pill-opt { display: none; }
+  input.pill-opt + label {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 15px; border: 1.5px solid var(--rule); border-radius: 100px;
+    font-size: 12.5px; font-weight: 500; color: var(--grey);
+    cursor: pointer; transition: all 0.15s; background: #fff; user-select: none;
+  }
+  input.pill-opt + label:hover { border-color: var(--blue); color: var(--blue); background: var(--light); }
+  input.pill-opt:checked + label { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* ── Yes / No / Other ── */
+  .yn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-left: 30px; }
+  input.yn-opt { display: none; }
+  input.yn-opt + label {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 72px; padding: 7px 14px;
+    border: 1.5px solid var(--rule); border-radius: 8px;
+    font-size: 13px; font-weight: 600; color: var(--grey); cursor: pointer; transition: all 0.15s;
+  }
+  input.yn-opt + label:hover { border-color: var(--blue); color: var(--blue); }
+  .yn-yes:checked + label { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+  .yn-no:checked  + label { background: var(--red-bg);   border-color: var(--red);   color: var(--red); }
+  .yn-oth:checked + label { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+
+  /* ── Expand box ── */
+  .expand-box { display: none; margin-top: 10px; margin-left: 30px; }
+  .expand-box.show { display: block; }
+
+  /* ── Skill matrix ── */
+  .skill-matrix { margin-left: 30px; width: calc(100% - 30px); border-collapse: collapse; }
+  .skill-matrix th {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--grey); text-align: left; padding: 6px 10px; border-bottom: 1.5px solid var(--rule);
+  }
+  .skill-matrix td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .skill-matrix tr:last-child td { border-bottom: none; }
+  .skill-matrix td:first-child { font-size: 12.5px; color: var(--navy); font-weight: 500; width: 45%; }
+  .skill-matrix td:last-child  { width: 55%; }
+
+  .level-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  input.lvl-opt { display: none; }
+  input.lvl-opt + label {
+    padding: 4px 11px; border: 1.5px solid var(--rule); border-radius: 100px;
+    font-size: 11.5px; font-weight: 500; color: var(--grey); cursor: pointer; transition: all 0.13s;
+  }
+  input.lvl-opt + label:hover { border-color: var(--blue); color: var(--blue); }
+  input.lvl-opt:checked + label { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* ── Submit ── */
+  .submit-section {
+    margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .submit-note { font-size: 11px; color: var(--grey); line-height: 1.5; max-width: 340px; }
+  .submit-btn {
+    background: var(--blue); color: #fff; border: none; border-radius: 8px;
+    padding: 11px 28px; font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+    font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.1s; flex-shrink: 0;
+  }
+  .submit-btn:hover { background: #174d9e; }
+  .submit-btn:active { transform: scale(0.98); }
+
+  /* ── Thank you ── */
+  .thankyou {
+    display: none; flex-direction: column; align-items: center;
+    justify-content: center; padding: 56px 32px; text-align: center;
+  }
+  .ty-icon {
+    width: 54px; height: 54px; background: var(--green-bg); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 18px;
+  }
+  .thankyou h3 { font-size: 19px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .thankyou p  { font-size: 13px; color: var(--grey); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="form-header">
+    <div class="form-header-left">
+      <h1>The Talent People — Candidate Screening</h1>
+      <h2>PLC / Control Systems Engineer</h2>
+      <p>Your responses are confidential and used for role assessment purposes only.<br>Please answer as accurately as possible.</p>
+    </div>
+    <div class="ttp-badge">TTP</div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 of 15 completed</div>
+  </div>
+
+  <!-- Form body -->
+  <div class="form-body">
+  <form id="screeningForm" action="https://formspree.io/f/mwvrgbzy" method="POST">
+  <input type="hidden" name="_subject" value="TTP — PLC Engineer Screening Response" />
+  <input type="hidden" name="_replyto" id="replyto_field" value="" />
+  <div id="formContent">
+
+    <!-- ══ SECTION: PERSONAL DETAILS ══ -->
+    <div class="sec-div"><span class="sec-div-label">Personal Details</span><div class="sec-div-line"></div></div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">01</span>Full name &amp; preferred name (if different)</div>
+      <div class="input-row" style="margin-left:30px">
+        <div class="input-group"><label>Full Name</label><input class="text-input trk" type="text" data-qid="1a" placeholder="As per NRIC/passport" /></div>
+        <div class="input-group"><label>Preferred Name</label><input class="text-input trk" type="text" data-qid="1b" placeholder="What you go by" /></div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">02</span>Contact details</div>
+      <div class="input-row" style="margin-left:30px">
+        <div class="input-group"><label>Mobile Number</label><input class="text-input trk" type="text" data-qid="2a" placeholder="+65 XXXX XXXX" /></div>
+        <div class="input-group"><label>Email Address</label><input class="text-input trk" type="email" data-qid="2b" placeholder="your@email.com" /></div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION: WORK AUTHORISATION ══ -->
+    <div class="sec-div"><span class="sec-div-label">Work Authorisation</span><div class="sec-div-line"></div></div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">03</span>What is your current right to work in Singapore?</div>
+      <div style="margin-left:30px">
+        <select class="select-input trk" id="workpass" data-qid="3">
+          <option value="">— Please select —</option>
+          <option>Singapore Citizen</option>
+          <option>Singapore Permanent Resident (PR)</option>
+          <option>Employment Pass (EP)</option>
+          <option>S-Pass</option>
+          <option>Personalised Employment Pass</option>
+          <option>Work Permit</option>
+          <option>Dependent Pass (with LOC)</option>
+          <option>None — would require sponsorship</option>
+        </select>
+        <div class="expand-box" id="wp-note">
+          <input class="text-input" type="text" placeholder="Is your pass tied to your current employer? Expiry date?" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION: COMPENSATION & AVAILABILITY ══ -->
+    <div class="sec-div"><span class="sec-div-label">Compensation &amp; Availability</span><div class="sec-div-line"></div></div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">04</span>Current and expected salary</div>
+      <div class="input-row" style="margin-left:30px">
+        <div class="input-group"><label>Current Basic (SGD/month)</label><input class="text-input trk" type="text" data-qid="4a" placeholder="e.g. 4,500" /></div>
+        <div class="input-group"><label>Expected (SGD/month)</label><input class="text-input trk" type="text" data-qid="4b" placeholder="e.g. 5,500" /></div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">05</span>Notice period with current employer</div>
+      <div class="pill-group">
+        <input type="radio" class="pill-opt trk" name="notice" id="np0" value="Immediate" data-qid="5" /><label for="np0">Immediate</label>
+        <input type="radio" class="pill-opt trk" name="notice" id="np1" value="1 week"    data-qid="5" /><label for="np1">1 Week</label>
+        <input type="radio" class="pill-opt trk" name="notice" id="np2" value="2 weeks"   data-qid="5" /><label for="np2">2 Weeks</label>
+        <input type="radio" class="pill-opt trk" name="notice" id="np3" value="1 month"   data-qid="5" /><label for="np3">1 Month</label>
+        <input type="radio" class="pill-opt trk" name="notice" id="np4" value="2 months"  data-qid="5" /><label for="np4">2 Months</label>
+        <input type="radio" class="pill-opt trk" name="notice" id="np5" value="3 months"  data-qid="5" /><label for="np5">3 Months</label>
+        <input type="radio" class="pill-opt trk" name="notice" id="np6" value="Other"     data-qid="5" /><label for="np6">Other</label>
+      </div>
+      <div class="expand-box" id="notice-other">
+        <input class="text-input" type="text" placeholder="Please specify…" />
+      </div>
+    </div>
+
+    <!-- ══ SECTION: PLC PLATFORM EXPERIENCE ══ -->
+    <div class="sec-div"><span class="sec-div-label">PLC Platform Experience</span><div class="sec-div-line"></div></div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">06</span>Which PLC platforms have you worked with? Please rate your proficiency for each.</div>
+      <div class="q-hint">Select the level that best reflects hands-on project delivery experience.</div>
+      <table class="skill-matrix">
+        <thead><tr><th>Platform</th><th>Proficiency Level</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Siemens TIA Portal (S7-1200/1500)</td>
+            <td><div class="level-group">
+              <input type="radio" class="lvl-opt trk" name="plc_siemens" id="ps0" value="None"         data-qid="6a" /><label for="ps0">None</label>
+              <input type="radio" class="lvl-opt trk" name="plc_siemens" id="ps1" value="Basic"        data-qid="6a" /><label for="ps1">Basic</label>
+              <input type="radio" class="lvl-opt trk" name="plc_siemens" id="ps2" value="Intermediate" data-qid="6a" /><label for="ps2">Intermediate</label>
+              <input type="radio" class="lvl-opt trk" name="plc_siemens" id="ps3" value="Advanced"     data-qid="6a" /><label for="ps3">Advanced</label>
+            </div></td>
+          </tr>
+          <tr>
+            <td>Schneider M580 / SCADAPack + EcoStruxure</td>
+            <td><div class="level-group">
+              <input type="radio" class="lvl-opt trk" name="plc_schneider" id="psc0" value="None"         data-qid="6b" /><label for="psc0">None</label>
+              <input type="radio" class="lvl-opt trk" name="plc_schneider" id="psc1" value="Basic"        data-qid="6b" /><label for="psc1">Basic</label>
+              <input type="radio" class="lvl-opt trk" name="plc_schneider" id="psc2" value="Intermediate" data-qid="6b" /><label for="psc2">Intermediate</label>
+              <input type="radio" class="lvl-opt trk" name="plc_schneider" id="psc3" value="Advanced"     data-qid="6b" /><label for="psc3">Advanced</label>
+            </div></td>
+          </tr>
+          <tr>
+            <td>Allen-Bradley Studio 5000 / FactoryTalk</td>
+            <td><div class="level-group">
+              <input type="radio" class="lvl-opt trk" name="plc_ab" id="pab0" value="None"         data-qid="6c" /><label for="pab0">None</label>
+              <input type="radio" class="lvl-opt trk" name="plc_ab" id="pab1" value="Basic"        data-qid="6c" /><label for="pab1">Basic</label>
+              <input type="radio" class="lvl-opt trk" name="plc_ab" id="pab2" value="Intermediate" data-qid="6c" /><label for="pab2">Intermediate</label>
+              <input type="radio" class="lvl-opt trk" name="plc_ab" id="pab3" value="Advanced"     data-qid="6c" /><label for="pab3">Advanced</label>
+            </div></td>
+          </tr>
+          <tr>
+            <td>Mitsubishi GX Works</td>
+            <td><div class="level-group">
+              <input type="radio" class="lvl-opt trk" name="plc_mits" id="pm0" value="None"         data-qid="6d" /><label for="pm0">None</label>
+              <input type="radio" class="lvl-opt trk" name="plc_mits" id="pm1" value="Basic"        data-qid="6d" /><label for="pm1">Basic</label>
+              <input type="radio" class="lvl-opt trk" name="plc_mits" id="pm2" value="Intermediate" data-qid="6d" /><label for="pm2">Intermediate</label>
+              <input type="radio" class="lvl-opt trk" name="plc_mits" id="pm3" value="Advanced"     data-qid="6d" /><label for="pm3">Advanced</label>
+            </div></td>
+          </tr>
+          <tr>
+            <td>Omron CX-Programmer / Sysmac</td>
+            <td><div class="level-group">
+              <input type="radio" class="lvl-opt trk" name="plc_omron" id="po0" value="None"         data-qid="6e" /><label for="po0">None</label>
+              <input type="radio" class="lvl-opt trk" name="plc_omron" id="po1" value="Basic"        data-qid="6e" /><label for="po1">Basic</label>
+              <input type="radio" class="lvl-opt trk" name="plc_omron" id="po2" value="Intermediate" data-qid="6e" /><label for="po2">Intermediate</label>
+              <input type="radio" class="lvl-opt trk" name="plc_omron" id="po3" value="Advanced"     data-qid="6e" /><label for="po3">Advanced</label>
+            </div></td>
+          </tr>
+          <tr>
+            <td>Other (please specify below)</td>
+            <td><input class="text-input trk" type="text" data-qid="6f" placeholder="Platform name + proficiency level" style="margin:0" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══ SECTION: PROTOCOLS & NETWORKING ══ -->
+    <div class="sec-div"><span class="sec-div-label">Protocols &amp; Networking</span><div class="sec-div-line"></div></div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">07</span>Which industrial communication protocols have you worked with? <span style="font-weight:400;color:var(--grey)">(Select all that apply)</span></div>
+      <div class="pill-group">
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr1" value="Modbus RTU"    data-qid="7" /><label for="pr1">Modbus RTU</label>
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr2" value="Modbus TCP"    data-qid="7" /><label for="pr2">Modbus TCP</label>
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr3" value="PROFINET"      data-qid="7" /><label for="pr3">PROFINET</label>
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr4" value="PROFIBUS"      data-qid="7" /><label for="pr4">PROFIBUS</label>
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr5" value="EtherNet/IP"   data-qid="7" /><label for="pr5">EtherNet/IP</label>
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr6" value="DNP3"          data-qid="7" /><label for="pr6">DNP3</label>
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr7" value="BACnet"        data-qid="7" /><label for="pr7">BACnet</label>
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr8" value="HART"          data-qid="7" /><label for="pr8">HART</label>
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr9" value="OPC UA"        data-qid="7" /><label for="pr9">OPC UA</label>
+        <input type="checkbox" class="pill-opt trk" name="proto" id="pr10" value="S7 Comm"      data-qid="7" /><label for="pr10">S7 Communication</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">08</span>Are you comfortable with VLAN configuration and IP addressing for control system networks?</div>
+      <div class="yn-group">
+        <input type="radio" class="yn-opt yn-yes trk" name="vlan" id="vly" value="Yes"     data-qid="8" /><label for="vly">Yes</label>
+        <input type="radio" class="yn-opt yn-no  trk" name="vlan" id="vln" value="No"      data-qid="8" /><label for="vln">No</label>
+        <input type="radio" class="yn-opt yn-oth trk" name="vlan" id="vlo" value="Partial" data-qid="8" /><label for="vlo">Partial — handled by IT team</label>
+      </div>
+    </div>
+
+    <!-- ══ SECTION: PROJECT DELIVERY ══ -->
+    <div class="sec-div"><span class="sec-div-label">Project Delivery</span><div class="sec-div-line"></div></div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">09</span>Which project delivery activities have you personally performed? <span style="font-weight:400;color:var(--grey)">(Select all that apply)</span></div>
+      <div class="pill-group">
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d1"  value="Control philosophy / I/O list" data-qid="9" /><label for="d1">Control philosophy / I/O list</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d2"  value="Panel GA drawings"             data-qid="9" /><label for="d2">Panel GA drawings</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d3"  value="Wiring schematics"             data-qid="9" /><label for="d3">Wiring schematics</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d4"  value="Hardware selection / BOM"      data-qid="9" /><label for="d4">Hardware selection / BOM</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d5"  value="PLC programming"               data-qid="9" /><label for="d5">PLC programming</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d6"  value="HMI / SCADA development"       data-qid="9" /><label for="d6">HMI / SCADA development</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d7"  value="FAT"                           data-qid="9" /><label for="d7">FAT</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d8"  value="SAT / Loop testing"            data-qid="9" /><label for="d8">SAT / Loop testing</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d9"  value="Site commissioning"            data-qid="9" /><label for="d9">Site commissioning</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d10" value="As-built documentation"        data-qid="9" /><label for="d10">As-built documentation</label>
+        <input type="checkbox" class="pill-opt trk" name="delivery" id="d11" value="Client handover"               data-qid="9" /><label for="d11">Client handover</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">10</span>In your most recent project, what was your role?</div>
+      <div class="input-row" style="margin-left:30px">
+        <div class="input-group">
+          <label>Role on Project</label>
+          <select class="select-input trk" data-qid="10a">
+            <option value="">— Select —</option>
+            <option>Lead / Principal Engineer</option>
+            <option>Co-Lead</option>
+            <option>Supporting Engineer</option>
+            <option>Junior / Assistant</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Team Size</label>
+          <select class="select-input trk" data-qid="10b">
+            <option value="">— Select —</option>
+            <option>Solo (just me)</option>
+            <option>2–3 people</option>
+            <option>4–6 people</option>
+            <option>7+ people</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">11</span>Have you personally produced panel GA drawings and wiring schematics, or was this handled by a separate panel design team?</div>
+      <div class="yn-group">
+        <input type="radio" class="yn-opt yn-yes trk" name="panel" id="pay" value="Yes — personally"          data-qid="11" /><label for="pay">Yes — personally</label>
+        <input type="radio" class="yn-opt yn-oth trk" name="panel" id="pao" value="Partially"                  data-qid="11" /><label for="pao">Partially</label>
+        <input type="radio" class="yn-opt yn-no  trk" name="panel" id="pan" value="No — separate design team"  data-qid="11" /><label for="pan">No — separate team</label>
+      </div>
+    </div>
+
+    <!-- ══ SECTION: SECTOR EXPERIENCE ══ -->
+    <div class="sec-div"><span class="sec-div-label">Sector Experience</span><div class="sec-div-line"></div></div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">12</span>Which industries have you delivered PLC/control system projects in? <span style="font-weight:400;color:var(--grey)">(Select all that apply)</span></div>
+      <div class="pill-group">
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec1"  value="Water / Utilities"          data-qid="12" /><label for="sec1">Water / Utilities</label>
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec2"  value="Process / Chemical"         data-qid="12" /><label for="sec2">Process / Chemical</label>
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec3"  value="Oil & Gas"                  data-qid="12" /><label for="sec3">Oil &amp; Gas</label>
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec4"  value="Semiconductor"              data-qid="12" /><label for="sec4">Semiconductor</label>
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec5"  value="Manufacturing"              data-qid="12" /><label for="sec5">Manufacturing</label>
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec6"  value="Data Centre"                data-qid="12" /><label for="sec6">Data Centre</label>
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec7"  value="Pharmaceutical / Biotech"   data-qid="12" /><label for="sec7">Pharmaceutical / Biotech</label>
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec8"  value="Building / BMS"             data-qid="12" /><label for="sec8">Building / BMS</label>
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec9"  value="Marine / Offshore"          data-qid="12" /><label for="sec9">Marine / Offshore</label>
+        <input type="checkbox" class="pill-opt trk" name="sector" id="sec10" value="Other"                      data-qid="12" /><label for="sec10">Other</label>
+      </div>
+      <div class="expand-box" id="sector-other">
+        <input class="text-input" type="text" placeholder="Please specify other sector(s)…" />
+      </div>
+    </div>
+
+    <!-- ══ SECTION: MOTIVATION ══ -->
+    <div class="sec-div"><span class="sec-div-label">Motivation</span><div class="sec-div-line"></div></div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">13</span>What best describes your current situation?</div>
+      <div class="pill-group">
+        <input type="radio" class="pill-opt trk" name="status" id="st1" value="Actively looking"          data-qid="13" /><label for="st1">Actively looking</label>
+        <input type="radio" class="pill-opt trk" name="status" id="st2" value="Open to right opportunity" data-qid="13" /><label for="st2">Open to right opportunity</label>
+        <input type="radio" class="pill-opt trk" name="status" id="st3" value="Just exploring"            data-qid="13" /><label for="st3">Just exploring</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">14</span>What is the primary driver for your move?  <span style="font-weight:400;color:var(--grey)">(Select all that apply)</span></div>
+      <div class="pill-group">
+        <input type="checkbox" class="pill-opt trk" name="driver" id="dr1" value="Salary"                data-qid="14" /><label for="dr1">Salary</label>
+        <input type="checkbox" class="pill-opt trk" name="driver" id="dr2" value="Career progression"    data-qid="14" /><label for="dr2">Career progression</label>
+        <input type="checkbox" class="pill-opt trk" name="driver" id="dr3" value="Technical growth"      data-qid="14" /><label for="dr3">Technical growth</label>
+        <input type="checkbox" class="pill-opt trk" name="driver" id="dr4" value="Work-life balance"     data-qid="14" /><label for="dr4">Work-life balance</label>
+        <input type="checkbox" class="pill-opt trk" name="driver" id="dr5" value="Company culture"       data-qid="14" /><label for="dr5">Company culture</label>
+        <input type="checkbox" class="pill-opt trk" name="driver" id="dr6" value="Redundancy / layoff"   data-qid="14" /><label for="dr6">Redundancy / Layoff</label>
+        <input type="checkbox" class="pill-opt trk" name="driver" id="dr7" value="Contract ending"       data-qid="14" /><label for="dr7">Contract ending</label>
+        <input type="checkbox" class="pill-opt trk" name="driver" id="dr8" value="Prefer not to say"     data-qid="14" /><label for="dr8">Prefer not to say</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-label"><span class="q-num">15</span>Is there anything else you'd like the consultant to know before your screening call?</div>
+      <div style="margin-left:30px">
+        <textarea class="text-input trk" rows="3" data-qid="15" placeholder="Any context, constraints, or preferences — e.g. location, travel, shift work, specific role types…"></textarea>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-section">
+      <div class="submit-note">All responses are confidential and used solely for recruitment assessment purposes by The Talent People.</div>
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Responses</button>
+    </div>
+
+  </div><!-- end formContent -->
+  </form>
+
+  <!-- Thank you -->
+  <div class="thankyou" id="thankyou">
+    <div class="ty-icon">✓</div>
+    <h3>Thank you — responses received.</h3>
+    <p>A consultant from The Talent People will be in touch shortly to discuss your profile and the opportunity in more detail.</p>
+  </div>
+
+  <!-- Error state -->
+  <div class="thankyou" id="errorState" style="display:none;">
+    <div class="ty-icon" style="background:#fdf0ef; font-size:22px;">✕</div>
+    <h3 style="color:#c0392b;">Submission failed</h3>
+    <p>Something went wrong. Please try again or email us directly at<br/><strong>zack@thetalentpeople.com</strong></p>
+    <button class="submit-btn" style="margin-top:16px;" onclick="document.getElementById('errorState').style.display='none'; document.getElementById('screeningForm').style.display='block';">Try Again</button>
+  </div>
+
+  </div><!-- end form-body -->
+</div><!-- end wrapper -->
+
+<script>
+  const answered = new Set();
+  const totalQ = 15;
+
+  function updateProgress() {
+    const pct = Math.round((answered.size / totalQ) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = answered.size + ' of ' + totalQ + ' completed';
+  }
+
+  document.querySelectorAll('.trk').forEach(el => {
+    const tag = el.tagName.toLowerCase();
+    const type = el.type;
+    const ev = (tag === 'select' || type === 'text' || type === 'email' || tag === 'textarea') ? 'input' : 'change';
+    el.addEventListener(ev, () => {
+      const key = el.dataset.qid || el.name || el.id;
+      if (el.value && el.value.trim() !== '') answered.add(key);
+      else {
+        if (type === 'checkbox') {
+          const anyChecked = [...document.querySelectorAll(`[name="${el.name}"]`)].some(x => x.checked);
+          if (!anyChecked) answered.delete(key);
+          else answered.add(key);
+        } else {
+          answered.delete(key);
+        }
+      }
+      updateProgress();
+    });
+  });
+
+  // Mirror email to _replyto hidden field
+  document.querySelector('[data-qid="2b"]').addEventListener('input', function() {
+    document.getElementById('replyto_field').value = this.value;
+  });
+
+  // Work pass → show note for pass holders
+  document.getElementById('workpass').addEventListener('change', function() {
+    const passTypes = ['Employment Pass (EP)','S-Pass','Personalised Employment Pass','Work Permit','Dependent Pass (with LOC)'];
+    document.getElementById('wp-note').classList.toggle('show', passTypes.includes(this.value));
+  });
+
+  // Notice "Other"
+  document.querySelectorAll('[name="notice"]').forEach(el => {
+    el.addEventListener('change', () => {
+      document.getElementById('notice-other').classList.toggle('show', document.getElementById('np6').checked);
+    });
+  });
+
+  // Sector "Other"
+  document.getElementById('sec10').addEventListener('change', function() {
+    document.getElementById('sector-other').classList.toggle('show', this.checked);
+  });
+
+  // Formspree AJAX submission
+  document.getElementById('screeningForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Submitting…';
+    btn.disabled = true;
+
+    const formData = new FormData(this);
+
+    try {
+      const response = await fetch(this.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        document.getElementById('formContent').style.display = 'none';
+        document.getElementById('screeningForm').style.display = 'none';
+        document.getElementById('thankyou').style.display = 'flex';
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('progressLabel').textContent = 'Completed';
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch (err) {
+      btn.textContent = 'Submit Responses';
+      btn.disabled = false;
+      document.getElementById('screeningForm').style.display = 'none';
+      document.getElementById('errorState').style.display = 'flex';
+    }
+  });
+</script>
+</body>
+</html>
